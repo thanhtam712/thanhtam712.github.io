@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh Tam</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<meta name="description" content="Le Thi Thanh Tam — Computer Science student at UIT, VNU-HCM. Research in computer vision, multimodal retrieval and LLM agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfbf9;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --line: #e6e4df;
+    --accent: #1f5fa8;
+    --accent-2: #7b4fd6;
+    --accent-soft: #e8f0fa;
+    --gold: #a86a00;
+    --gold-soft: #fbf1dd;
+    --shadow: 0 10px 30px -12px rgba(20, 40, 80, .18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111214;
+      --surface: #1a1b1f;
+      --text: #e8e8e6;
+      --muted: #9ea2a8;
+      --line: #2a2c31;
+      --accent: #7fb2ef;
+      --accent-2: #b598f5;
+      --accent-soft: #1c2a3b;
+      --gold: #e8b45a;
+      --gold-soft: #33291a;
+      --shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111214;
+    --surface: #1a1b1f;
+    --text: #e8e8e6;
+    --muted: #9ea2a8;
+    --line: #2a2c31;
+    --accent: #7fb2ef;
+    --accent-2: #b598f5;
+    --accent-soft: #1c2a3b;
+    --gold: #e8b45a;
+    --gold-soft: #33291a;
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background .4s, color .4s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.25; }
+
+  /* scroll progress */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 20;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+
+  /* nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 20px -12px rgba(0,0,0,.2); }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px;
+  }
+  .brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--text); }
+  .brand span { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .nav-links { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { position: relative; color: var(--muted); font-size: .92rem; white-space: nowrap; padding: 4px 0; }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+  .theme-btn {
+    flex: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    display: grid; place-items: center; transition: transform .4s;
+  }
+  .theme-btn:hover { transform: rotate(30deg); }
+  .theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* hero */
+  .hero-wrap { position: relative; overflow: hidden; }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .blob {
+    position: absolute; width: 420px; height: 420px; border-radius: 50%; filter: blur(80px); opacity: .25;
+    animation: float 14s ease-in-out infinite alternate; pointer-events: none;
+  }
+  .blob.b1 { background: var(--accent); top: -120px; right: -80px; }
+  .blob.b2 { background: var(--accent-2); bottom: -160px; left: -100px; animation-delay: -7s; }
+  @keyframes float { to { transform: translate(40px, 30px) scale(1.1); } }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
+  .hero {
+    position: relative; max-width: 960px; margin: 0 auto; padding: 72px 20px 64px;
+    display: grid; grid-template-columns: 210px 1fr; gap: 44px; align-items: center;
+  }
+  .avatar-ring {
+    width: 210px; aspect-ratio: 1; border-radius: 50%; padding: 4px;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--gold), var(--accent));
+    animation: spin 8s linear infinite;
+  }
+  .avatar {
+    width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+    background: var(--surface); display: grid; place-items: center;
+    font-family: "Source Serif 4", Georgia, serif; font-size: 4rem; font-weight: 700; color: var(--accent);
+    animation: spin 8s linear infinite reverse;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hello { color: var(--accent); font-weight: 600; margin: 0; letter-spacing: .04em; }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 2.9rem); margin: 4px 0 6px;
+    background: linear-gradient(90deg, var(--text), var(--accent), var(--accent-2), var(--text));
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 8s ease-in-out infinite;
+  }
+  @keyframes shine { 50% { background-position: 100% 0; } }
+  .typing { font-size: 1.15rem; font-weight: 500; min-height: 1.8em; margin: 0 0 14px; }
+  .typing .word { color: var(--accent-2); }
+  .typing .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent-2); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p.bio { margin: 0 0 14px; color: var(--muted); }
+  .hero p.bio strong { color: var(--text); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--text); font-size: .9rem;
+    transition: transform .2s, border-color .2s, color .2s, box-shadow .2s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow); }
+  .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+  .btn.primary:hover { color: #fff; }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-align: center;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .stat:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .stat b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 2.2rem; line-height: 1.1; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: .85rem; }
+
+  section { padding-top: 64px; }
+  section > h2 { font-size: 1.7rem; margin: 0 0 24px; display: flex; align-items: center; gap: 14px; }
+  section > h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+
+  /* news */
+  .news {
+    list-style: none; margin: 0; padding: 6px 20px; max-height: 340px; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .news li { display: grid; grid-template-columns: 76px 28px 1fr; gap: 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .news li:last-child { border-bottom: 0; }
+  .news .date { display: inline; font-weight: 600; color: var(--accent); }
+  .news .emo { text-align: center; }
+
+  /* timeline awards */
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2)); border-radius: 2px; }
+  .timeline li { position: relative; padding: 10px 14px; margin-bottom: 8px; border-radius: 10px; transition: background .25s, transform .25s; }
+  .timeline li:hover { background: var(--surface); transform: translateX(6px); }
+  .timeline li::before {
+    content: ""; position: absolute; left: -22px; top: 18px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .timeline li.big::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
+  .date { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; display: block; }
+  .hl { font-weight: 600; }
+  .tag {
+    display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .02em;
+    padding: 1px 8px; border-radius: 4px; margin-left: 6px; vertical-align: 2px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .tag.gold { background: var(--gold-soft); color: var(--gold); }
+
+  /* publications */
+  .pub {
+    display: grid; grid-template-columns: 230px 1fr; gap: 22px; padding: 18px; margin-bottom: 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .pub:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .thumb {
+    position: relative; margin: 0; align-self: start; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
+    background: #fff; border: 1px solid var(--line);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: transform .4s; }
+  .pub:hover .thumb img { transform: scale(1.04); }
+  .thumb.empty { display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; }
+  .venue {
+    position: absolute; left: 8px; top: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .02em;
+    padding: 3px 9px; border-radius: 6px; color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+  .thumb.empty .venue { position: static; background: none; box-shadow: none; font-size: 1.25rem; font-family: "Source Serif 4", Georgia, serif; }
+
+  /* image lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
+    background: rgba(0, 0, 0, .8); cursor: zoom-out; animation: absIn .25s ease;
+  }
+  .lightbox img { max-width: min(1200px, 100%); max-height: 90vh; border-radius: 8px; background: #fff; }
+  .pub h3 { font-size: 1.12rem; margin: 0 0 4px; }
+  .pub .authors { font-size: .92rem; margin: 0 0 4px; line-height: 1.5; }
+  .pub .authors .me { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .pub .where { color: var(--muted); font-style: italic; font-size: .92rem; margin: 0 0 10px; }
+  .pub-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pub-links a, .pub-links button {
+    font: inherit; font-size: .8rem; padding: 2px 12px; border: 1px solid var(--accent); border-radius: 4px;
+    background: transparent; color: var(--accent); cursor: pointer; transition: background .2s, color .2s;
+  }
+  .pub-links a:hover, .pub-links button:hover, .pub-links .abs-btn[aria-expanded="true"] { background: var(--accent); color: var(--surface); text-decoration: none; }
+  .pub .abs {
+    margin: 12px 0 0; padding: 12px 14px; font-size: .92rem; text-align: justify;
+    background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 6px;
+    animation: absIn .35s ease;
+  }
+  @keyframes absIn { from { opacity: 0; transform: translateY(-6px); } }
+
+  /* education */
+  .entry {
+    padding: 18px 20px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: 10px; transition: transform .25s, box-shadow .25s;
+  }
+  .entry:hover { transform: translateX(6px); box-shadow: var(--shadow); }
+  .entry-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+  .entry h3 { font-size: 1.15rem; margin: 0; }
+  .entry .sub { color: var(--muted); font-size: .92rem; margin: 4px 0 0; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 20px; margin: 0; }
+  .skills dt { font-weight: 600; padding-top: 3px; }
+  .skills dd { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: .85rem; padding: 3px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+    transition: transform .2s, border-color .2s, color .2s;
+  }
+  .chip:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--accent); }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 32px 20px; border-top: 1px solid var(--line); }
+
+  /* reveal on scroll */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  .to-top {
+    position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 42px; height: 42px; border-radius: 50%;
+    border: 0; cursor: pointer; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: var(--shadow); opacity: 0; transform: translateY(20px); transition: opacity .3s, transform .3s; pointer-events: none;
+  }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; text-align: center; padding-top: 48px; }
+    .avatar-ring { width: 160px; margin: 0 auto; }
+    .links { justify-content: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .pub { grid-template-columns: 1fr; gap: 14px; }
+    .skills { grid-template-columns: 1fr; gap: 6px; }
+    .skills dd { margin-bottom: 12px; }
+    .brand { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="sprout" aria-hidden="true">🌱</span> Thanh Tam</span></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+      </div>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-wrap" id="top">
+  <canvas id="net"></canvas>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <section class="hero" id="about">
+    <div class="avatar-ring"><div class="avatar"><img src="images/avatar.jpg" alt="Le Thi Thanh Tam"></div></div>
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1>Le Thi Thanh Tam</h1>
+      <p class="typing"><span class="word" id="typeWord"></span><span class="caret"></span></p>
+      <p class="bio">
+        Computer Science student at the <strong>University of Information Technology, VNU-HCM</strong>.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="mailto:lethithanhtam071205@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5Z"/></svg>Contact me
+        </a>
+        <a class="btn" href="https://github.com/thanhtam712" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.370-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.240-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.670.41.36.78 1.06.78 2.140v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/ttam712" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.230.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn
+        </a>
+        <a class="btn" href="Tam_Le_Thi_Thanh_CV.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 7V3.5L18.5 9H13Zm-5 4h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>CV
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main>
+  <section id="news">
+    <h2 class="reveal">News</h2>
+    <ul class="news">
+      <li class="reveal"><span class="date">Jul 2026</span><span class="emo">🎉</span><span>One paper Oral accepted to <b>ACM MM 2026</b>.</span></li>
+      <li class="reveal"><span class="date">Aug 2025</span><span class="emo">🏆</span><span>Won <b>First Prize</b> at the Science and Technology Award for University Students.</span></li>
+      <li class="reveal"><span class="date">Aug 2025</span><span class="emo">🎉</span><span>One paper accepted to <b>ICCVW 2025</b>.</span></li>
+      <li class="reveal"><span class="date">Jul 2025</span><span class="emo">🏆</span><span><b>Top 5</b> in Track 4 of the <b>AI City Challenge</b> (NVIDIA, ICCV 2025).</span></li>
+      <li class="reveal"><span class="date">Jun 2025</span><span class="emo">🎉</span><span>One paper accepted to <b>MAPR 2025</b>.</span></li>
+      <li class="reveal"><span class="date">Jan 2025</span><span class="emo">🏆</span><span>Won <b>First Prize</b> at <b>Video Browser Showdown 2025</b>.</span></li>
+      <li class="reveal"><span class="date">Jan 2025</span><span class="emo">🎉</span><span>One paper published at <b>MMM 2025</b>.</span></li>
+      <li class="reveal"><span class="date">Dec 2024</span><span class="emo">🏆</span><span><b>Winner</b> of the <b>Ho Chi Minh AI Challenge 2024</b>.</span></li>
+      <li class="reveal"><span class="date">Dec 2024</span><span class="emo">🎉</span><span>One paper published at <b>SOICT 2024</b>.</span></li>
+      <li class="reveal"><span class="date">Sep 2023</span><span class="emo">🎓</span><span>Started my <b>BS @ VNUHCM-UIT</b>.</span></li>
+      <li class="reveal"><span class="date">May 2023</span><span class="emo">🎓</span><span>Earned my high school diploma from the <b>Mathematics Gifted Program @ Quoc Hoc – Hue High School for the Gifted</b>.</span></li>
+      <li class="reveal"><span class="date">Sep 2020</span><span class="emo">🏫</span><span>Started the <b>Mathematics Gifted Program @ Quoc Hoc – Hue High School for the Gifted</b>.</span></li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2 class="reveal">Education</h2>
+    <div class="entry reveal">
+      <div class="entry-head"><h3>University of Information Technology — VNU-HCM</h3><span class="date">Sep 2023 – Nov 2026</span></div>
+      <p class="sub">Bachelor of Science in Computer Science · Ho Chi Minh City, Viet Nam</p>
+    </div>
+    <div class="entry reveal">
+      <div class="entry-head"><h3>Quoc Hoc – Hue High School for the Gifted</h3><span class="date">Sep 2020 – May 2023</span></div>
+      <p class="sub">Mathematics Gifted Program · Hue, Viet Nam</p>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2 class="reveal">Publications</h2>
+
+    <article class="pub reveal">
+      <figure class="thumb"><img src="images/acmmm2026.png" alt="Overview of option-redirecting bias in vision-language models" loading="lazy"><span class="venue">ACM MM 2026</span></figure>
+      <div>
+        <h3>When Helpful Text Hurts: Option-Redirecting Bias in Vision–Language Models</h3>
+        <p class="authors"><span class="me">Tam Le Thi Thanh</span>, Hoang Tran Van, Hong-Hanh Nguyen-Le, Thanh Duc Ngo</p>
+        <p class="where">ACM International Conference on Multimedia (ACM MM), 2026</p>
+        <div class="pub-links"><button type="button" class="abs-btn" aria-expanded="false">Abstract</button><a href="https://arxiv.org/pdf/2609.32489" target="_blank" rel="noopener">Paper</a><a href="https://github.com/thanhtam712/nss-dg-option-bias" target="_blank" rel="noopener">Code</a></div>
+        <p class="abs" hidden>In tri-modal visual question answering (VQA), auxiliary text is commonly used to complement visual and textual inputs, yet its reliability is often uncontrolled. While prior work studies modality conflicts in general, it remains unclear how different types of unreliable auxiliary text affect answer selection under fixed image-question-option contexts. In this work, we show that the most harmful auxiliary text is not necessarily the most factually incorrect, but the one that aligns with the question while contradicting the image and favoring a specific distractor, leading to systematic redirection of model predictions. To isolate this effect, we introduce the Textual Reliability Ladder, a controlled diagnostic protocol that decomposes auxiliary text along three axes: image consistency, question relevance, and option support. Across multiple datasets (ScienceQA, VCR, A-OKVQA, Causal-VidQA) and recent VLMs, we find that such distractor-supporting text induces the largest accuracy drops (up to 53.1%) and concentrates errors on specific incorrect options. To mitigate this failure mode, we propose a training-free inference-time intervention that explicitly counteracts this redirection effect via noise-stability steering and dynamic grounding, reducing redirected errors while largely preserving performance under faithful text. Our results highlight that auxiliary-text reliability must be understood at the decision level, rather than solely through factual correctness, and provide a practical pathway toward more robust tri-modal reasoning.</p>
+      </div>
+    </article>
+
+    <article class="pub reveal">
+      <figure class="thumb"><img src="images/iccvw2025.jpg" alt="Pipeline of the distortion-aware fisheye object detection system" loading="lazy"><span class="venue">ICCVW 2025</span></figure>
+      <div>
+        <h3>Efficient and Distortion-Aware Fisheye Object Detection for Edge Devices</h3>
+        <p class="authors">Bao Tran Gia, Tuong Bui Cong Khanh, <span class="me">Tam Le Thi Thanh</span>, Hien Ho Trong, Tien Do, Thanh Duc Ngo, Duy-Dinh Le, Shin'ichi Satoh</p>
+        <p class="where">International Conference on Computer Vision Workshops (ICCVW), 2025</p>
+        <div class="pub-links"><button type="button" class="abs-btn" aria-expanded="false">Abstract</button><a href="https://openaccess.thecvf.com/content/ICCV2025W/AICity/papers/Gia_Efficient_and_Distortion-Aware_Fisheye_Object_Detection_for_Edge_Devices_ICCVW_2025_paper.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/xbaotg/AICITY2025_Track4" target="_blank" rel="noopener">Code</a></div>
+        <p class="abs" hidden>Fisheye cameras are increasingly employed in traffic surveillance systems due to their ultra-wide field of view, which allows for extensive scene coverage with a reduced number of devices. However, object detection in fisheye images remains challenging for real-time applications. Many recent methods rely on multi-model ensembles to boost accuracy, but these approaches incur high computational costs and latency. Moreover, fisheye distortion causes peripheral objects to appear small and warped, making them difficult to detect and leading to unstable model convergence. In this work, we present an efficient and scalable framework for fisheye object detection that addresses these challenges from both algorithmic and system perspectives. We propose a distortion-aware learning strategy that improves detection performance in highly distorted regions and a spatially guided augmentation method to enhance robustness. To support real-time deployment, we implement a set of GPU-level runtime optimizations that significantly reduce memory usage and latency. Extensive experiments on benchmark datasets demonstrate that our method achieves competitive accuracy while maintaining high inference speed (FPS), making it well-suited for edge-device deployment in practical traffic surveillance systems.</p>
+      </div>
+    </article>
+
+    <article class="pub reveal">
+      <figure class="thumb"><img src="images/mapr2025.jpg" alt="Architecture of the multi-LLM admissions question answering system" loading="lazy"><span class="venue">MAPR 2025</span></figure>
+      <div>
+        <h3>Context-Aware Question Answering for Vietnamese University Admissions via Multi-LLM Architecture</h3>
+        <p class="authors"><span class="me">Tam Le Thi Thanh</span>, Hien Ho Trong, Bao Tran Gia, Thua Nguyen, Tien Do, Thanh Duc Ngo, Ngan Luu-Thuy Nguyen</p>
+        <p class="where">International Conference on Multimedia Analysis and Pattern Recognition (MAPR), 2025</p>
+        <div class="pub-links"><button type="button" class="abs-btn" aria-expanded="false">Abstract</button><a href="https://www.researchgate.net/publication/395039625_Context-Aware_Question_Answering_for_Vietnamese_University_Admissions_via_Multi-LLM_Architecture" target="_blank" rel="noopener">Paper</a><a href="https://github.com/thanhtam712/Chatbot_Admission_University" target="_blank" rel="noopener">Code</a></div>
+        <p class="abs" hidden>The increasing demand for transparent and accessible communication in university admissions highlights the need for intelligent systems to support students, especially in complex contexts like Vietnam. Traditional QA approaches, primarily based on rule-based systems and basic retrieval models, face scalability and contextual understanding challenges, and current Vietnamese benchmarks do not fully address admissions-specific needs. To overcome these gaps, we introduce a contextual chunking framework and a modular multi-LLM architecture to improve question answering performance over long, complex admission documents. Our framework addresses key limitations in semantic preservation and task modularity, enabling scalable educational chatbot systems. Experiments conducted on a newly constructed multimodal Vietnamese admissions dataset validate the effectiveness of our methods, achieving substantial gains in retrieval accuracy and answer generation quality compared to baseline approaches. These results demonstrate the promise of our approach for advancing intelligent educational QA systems in low-resource, policy-intensive domains.</p>
+      </div>
+    </article>
+
+    <article class="pub reveal">
+      <figure class="thumb"><img src="images/mmm2025.png" alt="Overview of the NII-UIT multimodal video retrieval system" loading="lazy"><span class="venue">MMM 2025</span></figure>
+      <div>
+        <h3>NII-UIT at VBS2025: Multimodal Video Retrieval with LLM Integration and Dynamic Temporal Search</h3>
+        <p class="authors">Bao Tran Gia, Tuong Bui Cong Khanh, <span class="me">Tam Le Thi Thanh</span>, Thuyen Tran Doan, Khiem Le, Tien Do, Tien-Dung Mai, Thanh Duc Ngo, Duy-Dinh Le, Shin'ichi Satoh</p>
+        <p class="where">International Conference on Multimedia Modeling (MMM), 2025</p>
+        <div class="pub-links"><button type="button" class="abs-btn" aria-expanded="false">Abstract</button><a href="https://link.springer.com/chapter/10.1007/978-981-96-2074-6_38" target="_blank" rel="noopener">Paper</a><!-- add code link: <a href="https://github.com/..." target="_blank" rel="noopener">Code</a> --></div>
+        <p class="abs" hidden>In summary, our innovative retrieval system for interactive video search, developed for the VBS 2025 competition, significantly elevates the user experience through the utilization of LLMs. By integrating LLMs for advanced query expansion techniques, we effectively address ambiguities and broaden search parameters, resulting in enhanced retrieval accuracy. Our proposed multimodal search framework is designed to support a variety of input types, including text queries, visual data, object filtering, and visual queries generated with Stable Diffusion, providing users with a flexible and intuitive search experience. Furthermore, our dynamic temporal search strategy offers a comprehensive evaluation of frame relevance, surpassing traditional methods and delivering a richer and more effective video retrieval experience for users.</p>
+      </div>
+    </article>
+
+    <article class="pub reveal">
+      <figure class="thumb"><img src="images/soict2024.svg" alt="Overview of the video retrieval system with advanced temporal search" loading="lazy"><span class="venue">SOICT 2024</span></figure>
+      <div>
+        <h3>Addressing Ambiguous Queries in Video Retrieval with Advanced Temporal Search</h3>
+        <p class="authors">Bao Tran Gia, Tuong Bui Cong Khanh, <span class="me">Tam Le Thi Thanh</span>, Khoa Tran, Hien Ho Trong, Thuyen Tran Doan, Khiem Le, Tien Do, Duy-Dinh Le, Thanh Duc Ngo</p>
+        <p class="where">International Symposium on Information and Communication Technology (SOICT), 2024</p>
+        <div class="pub-links"><button type="button" class="abs-btn" aria-expanded="false">Abstract</button><a href="https://link.springer.com/chapter/10.1007/978-981-96-4291-5_14" target="_blank" rel="noopener">Paper</a><!-- add code link: <a href="https://github.com/..." target="_blank" rel="noopener">Code</a> --></div>
+        <p class="abs" hidden>The increasing volume of multimedia content has intensified the demand for video retrieval systems that can efficiently and accurately extract relevant information from large-scale archives. However, existing methods frequently encounter challenges when dealing with ambiguous queries, particularly those involving complex temporal relationships, often leading to incomplete or suboptimal retrieval results. To address these limitations, we propose a novel multimodal video retrieval system designed to handle a wide range of query types by integrating outputs from multiple search models. A central feature of the system is its advanced temporal search mechanism, which improves ambiguity resolution by conducting additional searches within adjacent video shots, rather than relying solely on chronological order. The effectiveness of the proposed system is demonstrated through its performance in the 2024 Ho Chi Minh AI Challenge.</p>
+      </div>
+    </article>
+  </section>
+
+  <!--
+    Experience and Projects are hidden. To show them again, copy the sections back
+    from the previous version (or ask Claude) and add their links to the nav.
+  -->
+
+  <section id="awards">
+    <h2 class="reveal">Honors &amp; Awards</h2>
+    <ul class="timeline">
+      <li class="big reveal"><span class="date">Aug 2025</span><span class="hl">First Prize</span> — Science and Technology Award for University Students <span class="tag">National</span></li>
+      <li class="big reveal"><span class="date">Jul 2025</span><span class="hl">Top 5</span>, Challenge Track 4 — AI City Challenge, NVIDIA, ICCV <span class="tag gold">International</span></li>
+      <li class="reveal"><span class="date">Jun 2025</span>Encouragement Scholarship <span class="tag">University</span></li>
+      <li class="big reveal"><span class="date">Jan 2025</span><span class="hl">First Prize</span> — Video Browser Showdown <span class="tag gold">International</span></li>
+      <li class="big reveal"><span class="date">Dec 2024</span><span class="hl">Winner</span> — Ho Chi Minh AI Challenge <span class="tag">National</span></li>
+      <li class="reveal"><span class="date">Dec 2024</span><span class="hl">Winner</span> — AI TempoRun <span class="tag">University</span></li>
+      <li class="reveal"><span class="date">Nov 2024</span>Five-Good Student <span class="tag">University</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>© <span id="year">2026</span> Le Thi Thanh Tam · Hosted on GitHub Pages</footer>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+  document.documentElement.classList.add('js');
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // theme toggle (remembered per browser)
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  // typing roles
+  const words = ['AI Researcher', 'Computer Vision', 'Multimodal Retrieval', 'LLM Agents & RAG'];
+  const el = document.getElementById('typeWord');
+  if (reduceMotion) el.textContent = words[0];
+  else {
+    let w = 0, i = 0, deleting = false;
+    (function tick() {
+      const word = words[w];
+      i += deleting ? -1 : 1;
+      el.textContent = word.slice(0, i);
+      let delay = deleting ? 45 : 90;
+      if (!deleting && i === word.length) { deleting = true; delay = 1600; }
+      else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  // reveal on scroll + count-up stats
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(n => {
+        const end = +n.dataset.count, t0 = performance.now();
+        (function step(t) {
+          const p = Math.min((t - t0) / 1200, 1);
+          n.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((r, k) => {
+    r.style.transitionDelay = (k % 4) * 60 + 'ms';
+    io.observe(r);
+  });
+
+
+  // show/hide paper abstracts
+  document.querySelectorAll('.abs-btn').forEach(b => b.addEventListener('click', () => {
+    const abs = b.closest('.pub').querySelector('.abs');
+    abs.hidden = !abs.hidden;
+    b.setAttribute('aria-expanded', String(!abs.hidden));
+  }));
+
+  // click a paper figure to view it full size
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.thumb img').forEach(img => img.addEventListener('click', () => {
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false;
+  }));
+  lb.addEventListener('click', () => lb.hidden = true);
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+
+  // nav state, progress bar, back-to-top, active link
+  const nav = document.getElementById('nav'), bar = document.getElementById('progress'), toTopBtn = document.getElementById('toTop');
+  addEventListener('scroll', () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', y > 10);
+    toTopBtn.classList.toggle('show', y > 500);
+  }, { passive: true });
+  toTopBtn.addEventListener('click', () => scrollTo({ top: 0 }));
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => secObs.observe(s));
+
+  // animated neural-network background in the hero
+  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  let pts = [], W, H, mouse = { x: -999, y: -999 };
+  function resize() {
+    const dpr = devicePixelRatio || 1;
+    W = cv.offsetWidth; H = cv.offsetHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(70, Math.floor(W * H / 14000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 }));
+  }
+  function draw() {
+    const color = getComputedStyle(root).getPropertyValue('--accent').trim();
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = ctx.strokeStyle = color;
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.globalAlpha = .5; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 7); ctx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 120) { ctx.globalAlpha = (1 - d / 120) * .25; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      const a = pts[i], d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (d < 160) { ctx.globalAlpha = (1 - d / 160) * .5; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+  const wrap = document.querySelector('.hero-wrap');
+  wrap.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  wrap.addEventListener('mouseleave', () => mouse = { x: -999, y: -999 });
+  addEventListener('resize', resize);
+  resize(); draw();
+</script>
+</body>
+</html>
